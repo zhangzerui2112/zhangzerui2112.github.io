@@ -20,17 +20,20 @@ jobs:
       - name: Download PDF from origin
         run: |
           mkdir -p pdf
-          curl -fsSL --retry 3 --max-time 90 'https://highest-hottest-broad-memo.trycloudflare.com/pdf/2026.1229.pdf' -o pdf/2026.1229.pdf
-          file pdf/2026.1229.pdf
-          cp pdf/2026.1229.pdf paper.pdf
+          curl -fsSL --retry 3 --max-time 90 'https://highest-hottest-broad-memo.trycloudflare.com/pdf/2612.01229v1' -o pdf/2612.01229v1.pdf
+          file pdf/2612.01229v1.pdf
+          cp pdf/2612.01229v1.pdf pdf/2612.01229v1
+          cp pdf/2612.01229v1.pdf pdf/2612.01229.pdf
+          cp pdf/2612.01229v1.pdf pdf/2612.01229
+          cp pdf/2612.01229v1.pdf paper.pdf
       - name: Commit PDF if changed
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add pdf/2026.1229.pdf paper.pdf
+          git add pdf/2612.01229v1.pdf pdf/2612.01229v1 pdf/2612.01229.pdf pdf/2612.01229 paper.pdf
           if git diff --cached --quiet; then
             echo 'PDF already up to date'
           else
-            git commit -m 'Add PDF for Local Preprint 2026.1229 [skip ci]'
+            git commit -m 'Sync PDF for Preprint 2612.01229v1 [skip ci]'
             git push
           fi
