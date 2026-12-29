@@ -1,0 +1,36 @@
+name: Sync PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-pdf.yml'
+      - 'abs/**'
+      - 'html/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download PDF from origin
+        run: |
+          mkdir -p pdf
+          curl -fsSL --retry 3 --max-time 90 'https://highest-hottest-broad-memo.trycloudflare.com/pdf/2026.1229.pdf' -o pdf/2026.1229.pdf
+          file pdf/2026.1229.pdf
+          cp pdf/2026.1229.pdf paper.pdf
+      - name: Commit PDF if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pdf/2026.1229.pdf paper.pdf
+          if git diff --cached --quiet; then
+            echo 'PDF already up to date'
+          else
+            git commit -m 'Add PDF for Local Preprint 2026.1229 [skip ci]'
+            git push
+          fi
